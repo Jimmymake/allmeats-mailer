@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Email API Admin</title>
+    <link rel="stylesheet" href="/admin/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <h1>Email API Admin</h1>
+          <p>Manage organization API keys and email activity.</p>
+        </div>
+        <button id="logoutButton" class="ghost hidden" type="button">Logout</button>
+      </section>
+
+      <section id="loginPanel" class="panel">
+        <h2>Admin Login</h2>
+        <form id="loginForm" class="form-grid">
+          <label>
+            Admin API key
+            <input id="adminKeyInput" type="password" autocomplete="current-password" required>
+          </label>
+          <button type="submit">Login</button>
+        </form>
+      </section>
+
+      <section id="dashboard" class="hidden dashboard">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Create Organization Key</h2>
+          </div>
+          <form id="createKeyForm" class="form-grid">
+            <label>
+              Organization
+              <input id="organizationInput" type="text" placeholder="Mam-Laka" required>
+            </label>
+            <label>
+              Contact name
+              <input id="nameInput" type="text" placeholder="Jimmy" required>
+            </label>
+            <label>
+              Contact email
+              <input id="emailInput" type="email" placeholder="admin@example.com">
+            </label>
+            <button type="submit">Generate API Key</button>
+          </form>
+          <div id="generatedKey" class="generated hidden"></div>
+        </section>
+
+        <section class="grid">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Organizations</h2>
+              <button id="refreshKeysButton" class="ghost" type="button">Refresh</button>
+            </div>
+            <div id="keysList" class="list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Activity</h2>
+              <button id="refreshActivitiesButton" class="ghost" type="button">Refresh</button>
+            </div>
+            <div id="activityList" class="list"></div>
+          </section>
+        </section>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+    </main>
+
+    <script src="/admin/app.js"></script>
+  </body>
+</html>
