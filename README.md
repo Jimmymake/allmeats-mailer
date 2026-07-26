@@ -47,7 +47,29 @@ record. If omitted, it defaults to `email_service`.
 npm install
 ```
 
-## Run Locally
+## Run Locally with MongoDB in Docker
+
+Start MongoDB:
+
+```bash
+docker compose up -d mongo
+```
+
+Use these values in `.env`:
+
+```env
+MONGO_URI=mongodb://127.0.0.1:27017
+MONGO_DB_NAME=email_service
+```
+
+MongoDB data is persisted in the Docker volume `nodemailer_mongo_data`.
+To stop MongoDB without deleting its data:
+
+```bash
+docker compose down
+```
+
+Then start the API:
 
 ```bash
 npm start
